@@ -24,7 +24,7 @@
             position="after"
         >
             <div>
-                <t t-foreach="doc.attachment_ids" t-as="adjunto">
+                <t t-foreach="o.attachment_ids" t-as="adjunto">
                     <t t-if="adjunto.mimetype">
                          <span t-field="adjunto.mimetype"/>
 
