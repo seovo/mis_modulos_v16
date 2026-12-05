@@ -1,22 +1,35 @@
 from odoo import api, fields, models , _
-
-dx = {
-    'single': 'Soltero' ,
-    'married' : 'Casado' ,
-    'cohabitant' : 'Conviviente Legal' ,
-    'widower' : 'Viudo' ,
-    'divorced' : 'Divorciado'
-}
+from odoo.exceptions import ValidationError
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
-
-
-
     marital = fields.Selection(list(dx.items()), string='Estado Civil',  tracking=True )
 
+    @api.model
+    def create(self,values):
+        if 'vat' in values:
+            exist_vat = self.env['res.partner'].search([('vat','=',values['vat'])])
+            if exist_vat:
+                raise ValidationError('YA EXISTE UN CLIENTE CON LA IDENTIFICACION '+values['vat'])
+        else:
+            if not 'parent_id' in values:
+                raise ValidationError('Es obligatorio DNI/RUC')
+            else:
+                if not values['parent_id']:
+                    raise ValidationError('Es obligatorio DNI/RUC')
+
+
+        res = super().create(values)
+        return res
+
     def get_values_marital(self):
-        return dx
+        return {
+            'single': 'Soltero' ,
+            'married' : 'Casado' ,
+            'cohabitant' : 'Conviviente Legal' ,
+            'widower' : 'Viudo' ,
+            'divorced' : 'Divorciado'
+        }
 
     def get_array_marital(self):
         return list(self.get_values_marital().items())
