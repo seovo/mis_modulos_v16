@@ -16,6 +16,10 @@ class ResPartner(models.Model):
     @api.model
     def create(self,values):
         if 'vat' in values:
+
+            if not values['vat']:
+                raise ValidationError('Es obligatorio DNI/RUC')
+
             exist_vat = self.env['res.partner'].search([('vat','=',values['vat'])])
             if exist_vat:
                 raise ValidationError('YA EXISTE UN CLIENTE CON LA IDENTIFICACION '+values['vat'])
