@@ -16,10 +16,12 @@ class SaleOrder(models.Model):
     phone = fields.Char(related='partner_id.phone')
     mobile = fields.Char(related='partner_id.mobile')
     mobile_phone = fields.Char(compute='get_mobile_phone',string='Telefono')
+    categoria_label = fields.Char(compute='get_mobile_phone', string='Proyecto')
 
     def get_mobile_phone(self):
         for record in self:
             record.mobile_phone =  record.mobile if record.mobile == record.phone else f''' {record.mobile} ,  {record.phone}'''
+            record.categoria_label  = record.company_id.partner_id.category_id[0].name if record.company_id.partner_id.category_id else ''
 
 
     email = fields.Char(related='partner_id.email')

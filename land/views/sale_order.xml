@@ -475,7 +475,12 @@
            <field name="arch" type="xml">
 
                <xpath expr="//field[@name='amount_to_invoice']" position="replace" >
-                   <field name="saldo_total_land" optional="hide"/>
+                   <field name="saldo_total_land" optional="show"/>
+                   <field name="days_expired_land"  readonly="1" />
+                   <field name="mounth_expired_land"  readonly="1" />
+                   <field name="mora_acumulada" readonly="1"  />
+                   <field name="amount_payment_month_land"  readonly="1" />
+                   <field name="amount_total_payment_month_land" readonly="1"  />
 
                </xpath>
 
@@ -485,6 +490,7 @@
                    <field name="mz_lot" string="Manzana-Lote" />
                    <field name="mobile_phone"  />
                    <field name="email"  />
+                   <field name="categoria_label"  />
                    <field name="date_sign_land"  />
                    <field name="stage_payment_lan" widget="badge"
                                            decoration-success="stage_payment_lan == 'payment'"

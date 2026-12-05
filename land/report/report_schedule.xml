@@ -33,7 +33,7 @@
 
                 <div class="oe_structure"/>
                 <center><h1>CRONOGRAMA</h1></center>
-                <center><h4>MZ <t t-esc="doc.mz_land" /> LOT <t t-esc="doc.lot_land" /> PROYECTO <t t-esc="doc.company_id.partner_id.category_id[0].name" /></h4></center>
+                <center><h4>MZ <t t-esc="doc.mz_land" /> LT <t t-esc="doc.lot_land" />    PROYECTO <t t-esc="doc.company_id.partner_id.category_id[0].name" /></h4></center>
 
                 <div class="row">
                     <div class="col-6 p-2">
