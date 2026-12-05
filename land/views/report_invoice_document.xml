@@ -27,7 +27,7 @@
                 <t t-foreach="o.attachment_ids" t-as="adjunto">
                     <t t-if=" 'image'  in adjunto.mimetype">
                        <!--  <span t-field="adjunto.mimetype"/> -->
-                        <img t-attf-src="data:image/png;base64,{{adjunto.datas}}" alt="Odoo logo"/>
+                        <img t-attf-src="data:image/png;base64,{{adjunto.datas}}" alt="Odoo logo" width="50%" />
 
                     </t>
 
