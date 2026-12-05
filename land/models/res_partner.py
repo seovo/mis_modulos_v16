@@ -1,9 +1,17 @@
 from odoo import api, fields, models , _
 from odoo.exceptions import ValidationError
 
+values_marital = {
+            'single': 'Soltero' ,
+            'married' : 'Casado' ,
+            'cohabitant' : 'Conviviente Legal' ,
+            'widower' : 'Viudo' ,
+            'divorced' : 'Divorciado'
+        }
+
 class ResPartner(models.Model):
     _inherit = 'res.partner'
-    marital = fields.Selection(list(dx.items()), string='Estado Civil',  tracking=True )
+    marital = fields.Selection(list(values_marital.items()), string='Estado Civil',  tracking=True )
 
     @api.model
     def create(self,values):
@@ -23,13 +31,7 @@ class ResPartner(models.Model):
         return res
 
     def get_values_marital(self):
-        return {
-            'single': 'Soltero' ,
-            'married' : 'Casado' ,
-            'cohabitant' : 'Conviviente Legal' ,
-            'widower' : 'Viudo' ,
-            'divorced' : 'Divorciado'
-        }
+        return values_marital
 
     def get_array_marital(self):
         return list(self.get_values_marital().items())
