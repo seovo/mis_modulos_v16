@@ -476,11 +476,7 @@
 
                <xpath expr="//field[@name='amount_to_invoice']" position="replace" >
                    <field name="saldo_total_land" optional="show"/>
-                   <field name="days_expired_land"  readonly="1" />
-                   <field name="mounth_expired_land"  readonly="1" />
-                   <field name="mora_acumulada" readonly="1"  />
-                   <field name="amount_payment_month_land"  readonly="1" />
-                   <field name="amount_total_payment_month_land" readonly="1"  />
+
 
                </xpath>
 
@@ -713,6 +709,7 @@
                    <field name="vat"   />
                    <field name="phone"   />
                    <field name="mobile"   />
+                   <field name="categoria_label"   />
                    <field name="last_payment_date_land"  optional="hidden" />
 
 
@@ -720,7 +717,9 @@
                    <field name="last_date_to_pay_land"  optional="show" />
                    <field name="mounth_expired_land"  optional="show" />
                    <field name="days_expired_land" optional="show" />
-                   <field name="mora_acumulada" optional="hidden" />
+                   <field name="mora_acumulada" optional="show" />
+                   <field name="amount_payment_month_land"  optional="show" />
+                   <field name="amount_total_payment_month_land" optional="show"  />
 
                    <!--<field name="name" optional="hiden" /> -->
                    <field name="seller_land_id" optional="hidden" />
