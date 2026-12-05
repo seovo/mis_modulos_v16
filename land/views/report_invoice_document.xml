@@ -14,4 +14,26 @@
             <span t-field="o.narration_str"/>
         </xpath>
     </template>
+
+    <template
+        id="report_invoice_document_l10n_pe_edi_odoofact"
+        inherit_id="l10n_pe_edi_odoofact.report_invoice_document"
+    >
+        <xpath
+            expr="//div[@id='invoice_footer']"
+            position="after"
+        >
+            <div>
+                <t t-foreach="doc.attachment_ids" t-as="adjunto">
+                    <t t-if="adjunto.mimetype">
+                         <span t-field="adjunto.mimetype"/>
+
+                    </t>
+
+                </t>
+            </div>
+
+        </xpath>
+    </template>
+
 </odoo>
