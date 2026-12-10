@@ -6,11 +6,12 @@
     "author": "Jzolutions",
     "category": "Uncategorized",
     "version": "1.1",
-    "depends": ["l10n_pe_edi"],
+    "depends": ["l10n_pe_edi","stock"],
     "data": [
         "views/account_move.xml",
         "views/cron.xml",
-        "views/res_company.xml"
+        "views/res_company.xml",
+        "views/stock_picking.xml"
     ],
     # 'uninstall_hook': 'uninstall_hook',
     #"external_dependencies": {"python": ["msal"]},
