@@ -4,6 +4,12 @@ from odoo import _, api, fields, models
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
+    @api.depends('l10n_pe_edi_transport_type')
+    def _compute_l10n_pe_edi_reason_for_transfer(self):
+        """ We use a compute to avoid setting 01 where the delivery guide is not applied """
+        for record in self:
+            record.l10n_pe_edi_reason_for_transfer = record.l10n_pe_edi_reason_for_transfer or '13'
+
     @api.depends('move_line_ids.result_package_id',
                  'move_line_ids.result_package_id.shipping_weight', 'weight_bulk')
     def _compute_shipping_weight(self):
