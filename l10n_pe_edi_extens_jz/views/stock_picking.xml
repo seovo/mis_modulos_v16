@@ -5,7 +5,8 @@
            <field name="inherit_id" ref="stock.view_picking_form" />
            <field name="arch" type="xml">
                <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='description_picking']" position="replace" >
-                   <field name="description_picking" />
+                   <field name="description_picking" string="Descripción Guia RE"/>
+                   <field name="unit_weight_jz" />
                </xpath>
            </field>
     </record>
