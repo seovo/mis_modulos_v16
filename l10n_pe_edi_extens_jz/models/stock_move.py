@@ -5,7 +5,6 @@ class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
     @api.depends('move_line_ids.result_package_id',
-                 'move_line_ids.unit_weight_jz',
                  'move_line_ids.result_package_id.shipping_weight', 'weight_bulk')
     def _compute_shipping_weight(self):
 
