@@ -6,6 +6,7 @@
     "author": "Jzolutions",
     "category": "Uncategorized",
     "version": "1.1",
+
     "depends": ["l10n_pe_edi","stock_delivery","l10n_pe_edi_stock"],
     "data": [
         "views/account_move.xml",
