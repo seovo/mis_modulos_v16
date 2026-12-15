@@ -847,13 +847,7 @@ class SaleOrder(models.Model):
                 if unlink_empty_iniciales:
                     unlink_empty_iniciales.unlink()
 
-
-
-
-
-
             record.update_credit_saldo()
-
 
         self.get_last_payment_date_land()
         self._get_stage_payment_land()
@@ -885,7 +879,7 @@ class SaleOrder(models.Model):
             dues_payment = record.qty_dues_payment
             last_date_to_pay = None
 
-            if  record.date_first_due_land:
+            if  record.date_first_due_land and record.stage_payment_lan == 'completed':
 
                 date_next = record.date_first_due_land
 
@@ -913,10 +907,6 @@ class SaleOrder(models.Model):
 
                 if last_due_landx:
                     last_date_to_pay = last_due_landx.date
-
-
-
-
 
             record.next_payment_date_land = date_next
 
