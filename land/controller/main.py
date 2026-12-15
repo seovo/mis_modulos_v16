@@ -275,6 +275,9 @@ class Controller(http.Controller):
                 if sale.stage_land ==  'cancel':
                     continue
 
+                if sale.stage_payment_lan == 'completed':
+                    continue
+
                 try:
                     name_company = sale.company_id.partner_id.category_id.name
                 except:
