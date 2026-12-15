@@ -879,7 +879,7 @@ class SaleOrder(models.Model):
             dues_payment = record.qty_dues_payment
             last_date_to_pay = None
 
-            if  record.date_first_due_land and record.stage_payment_lan == 'completed':
+            if  record.date_first_due_land and record.stage_payment_lan != 'completed':
 
                 date_next = record.date_first_due_land
 
