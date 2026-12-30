@@ -5,8 +5,8 @@
     "description": """payment_mercado_pago SSL""",
     "author": "Jzolutions",
     "category": "Uncategorized",
-    "version": "19.0",
-    "depends": ['payment_mercado_pago'],
+    "version": "17.0",
+    "depends": ["payment_mercado_pago"""],
     "data": [
     ],
     # 'uninstall_hook': 'uninstall_hook',
